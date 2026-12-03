@@ -1,8 +1,11 @@
+# 项目元数据和 Python 版本范围，供 uv 安装时读取。
 [project]
 name = "asym-dock"
 version = "0.2.0"
 description = "Contact-rich visuomotor planar docking benchmark in MuJoCo"
+# 允许 3.11、3.12 和 3.13。uv.lock 记录解析出的依赖版本，Dockerfile 用 --frozen 按这份清单安装。
 requires-python = ">=3.11,<3.14"
+# Gymnasium 定义环境接口，MuJoCo 计算接触和运动，PyTorch 训练策略，其余包处理数组、图像和图表。
 dependencies = [
     "gymnasium>=1.0",
     "matplotlib>=3.9",
@@ -12,9 +15,15 @@ dependencies = [
     "torch>=2.4",
 ]
 
+# 使用 Hatchling 构建 Python 安装包。
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+# 打包环境模块和提交策略模块，供训练与评测脚本导入。
 [tool.hatch.build.targets.wheel]
+# wheel 是可安装的 Python 包格式。这份清单只列出两个代码包，演示文件仍通过训练脚本的 --data 路径读取。
 packages = ["asym_dock", "submission"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"fixed_env.py" = "fixed_env.py"

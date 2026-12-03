@@ -1,0 +1,131 @@
+{
+ "small CNN + controller": {
+  "k": 502,
+  "n": 800,
+  "rate": 62.74999999999999,
+  "lo": 59.34624705775793,
+  "hi": 66.03188714181572,
+  "by_cond": {
+   "base": 136,
+   "combined": 120,
+   "physics": 119,
+   "visual": 127
+  }
+ },
+ "ResNet CNN + controller": {
+  "k": 478,
+  "n": 800,
+  "rate": 59.75,
+  "lo": 56.31290427179808,
+  "hi": 63.09390423375824,
+  "by_cond": {
+   "base": 127,
+   "combined": 120,
+   "physics": 108,
+   "visual": 123
+  }
+ },
+ "small CNN + controller + residual": {
+  "k": 552,
+  "n": 800,
+  "rate": 69.0,
+  "lo": 65.71066163445305,
+  "hi": 72.1077344276567,
+  "by_cond": {
+   "base": 139,
+   "combined": 131,
+   "physics": 144,
+   "visual": 138
+  }
+ },
+ "ResNet CNN + controller + residual (final)": {
+  "k": 568,
+  "n": 800,
+  "rate": 71.0,
+  "lo": 67.76114695521281,
+  "hi": 74.03813290290849,
+  "by_cond": {
+   "base": 145,
+   "combined": 131,
+   "physics": 141,
+   "visual": 151
+  }
+ },
+ "true poses + controller": {
+  "k": 532,
+  "n": 800,
+  "rate": 66.5,
+  "lo": 63.157290749704146,
+  "hi": 69.68500056739117,
+  "by_cond": {
+   "base": 135,
+   "combined": 131,
+   "physics": 131,
+   "visual": 135
+  }
+ },
+ "pairs": {
+  "residual (ResNet)": {
+   "delta": 11.25,
+   "lo": 7.5,
+   "hi": 15.125
+  },
+  "residual (small)": {
+   "delta": 6.25,
+   "lo": 2.625,
+   "hi": 9.875
+  },
+  "ResNet vs small (no residual)": {
+   "delta": -3.0,
+   "lo": -6.625,
+   "hi": 0.625
+  },
+  "ResNet vs small (residual)": {
+   "delta": 2.0,
+   "lo": -1.25,
+   "hi": 5.375
+  },
+  "true vs ResNet (no residual)": {
+   "delta": 6.75,
+   "lo": 3.25,
+   "hi": 10.25
+  },
+  "final vs true-pose controller": {
+   "delta": 4.5,
+   "lo": 0.625,
+   "hi": 8.25
+  }
+ },
+ "funnel": {
+  "base": {
+   "contact, never reached docked pose": 45,
+   "never touched block": 4,
+   "reached docked pose, not settled": 6,
+   "success": 145
+  },
+  "combined": {
+   "contact, never reached docked pose": 65,
+   "never touched block": 3,
+   "reached docked pose, not settled": 1,
+   "success": 131
+  },
+  "physics": {
+   "contact, never reached docked pose": 51,
+   "never touched block": 4,
+   "reached docked pose, not settled": 4,
+   "success": 141
+  },
+  "visual": {
+   "contact, never reached docked pose": 46,
+   "never touched block": 3,
+   "reached docked pose, not settled": 0,
+   "success": 151
+  }
+ },
+ "final_cm_fail_median": {
+  "base": 14.5,
+  "combined": 14.7,
+  "physics": 16.2,
+  "visual": 16.4
+ }
+}
